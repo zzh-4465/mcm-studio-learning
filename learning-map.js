@@ -16,10 +16,9 @@ function learningMapProgress() {
   } catch { return {}; }
 }
 function learningMapAvailableIds() {
-  const ids = new Set(Object.keys(standardModels));
-  // 线性代数有一份带 MIT OCW 出处的助教准备稿；可直接阅读，无须先“激活”。
-  if (typeof assistantCard === "function" && assistantCard("linear-algebra")) ids.add("linear-algebra");
-  return ids;
+  // 只有达到 AHP 验收线（完整章节、例题、可操作实验、判题、代码和来源）的卡片才能进入打卡分母。
+  // 其他已有原型仍可通过直链打开，但不在首页被称为“可学习”。
+  return new Set(["ahp"]);
 }
 
 function showLearningMap() {
@@ -65,7 +64,7 @@ function showLearningMap() {
   }
 
   function nodeMarkup(item, done) {
-    const state = done && item.ready ? "已打卡" : item.id === "linear-algebra" ? "助教准备稿" : item.ready ? "可学习" : "待建设";
+    const state = done && item.ready ? "已打卡" : item.ready ? "可学习" : "待建设";
     const inner = `<span class="map-node-top"><span class="map-node-number">${item.order}</span><span class="map-node-status">${state}</span></span><strong>${escapeModel(item.name)}</strong><small>${escapeModel(item.alias || item.tags || item.group)}</small>`;
     if (!item.ready) {
       return `<article class="card map-node pending" title="仍在建设中，暂无课程内容">${inner}</article>`;
