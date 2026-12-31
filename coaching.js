@@ -44,7 +44,6 @@ target.innerHTML = `
       <div><h2 id="problem-bank-title">题目列表</h2><p class="muted" id="problem-count"></p></div>
       <div class="chips" id="problem-filters" aria-label="筛选题目"></div>
     </div>
-    <div id="problem-list" class="problem-list"></div>
     <details class="workbench-card new-problem" id="new-problem-box" open>
       <summary>＋ 添加一道新题</summary>
       <p class="muted">题面只保存在当前浏览器。可先保存，再复制题面交给“建模助教”中的【通用建模代练】。</p>
@@ -59,6 +58,7 @@ target.innerHTML = `
         <p class="feedback" id="new-problem-status" role="status"></p>
       </form>
     </details>
+    <div id="problem-list" class="problem-list"></div>
   </section>
   <div id="selected-problem"></div>`;
 
