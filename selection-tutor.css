@@ -1,0 +1,4 @@
+.selection-ask {position:fixed;z-index:1200;padding:6px 10px;border-radius:9px;border:1px solid #176594;background:#176594;color:#fff;box-shadow:0 5px 16px rgba(15,67,104,.28);font-size:.82rem;line-height:1.35;cursor:pointer}
+.selection-ask:hover {background:#0f517a;border-color:#0f517a}
+.selection-tutor-toast {position:fixed;z-index:1200;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(620px,calc(100vw - 30px));padding:11px 16px;border-radius:12px;background:#103b5b;color:#fff;font-size:.9rem;line-height:1.5;box-shadow:0 8px 28px rgba(15,55,86,.28)}
+.selection-tutor-toast[hidden],.selection-ask[hidden] {display:none}

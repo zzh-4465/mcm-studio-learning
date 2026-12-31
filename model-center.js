@@ -249,14 +249,14 @@ function showAssistantActivation(id) {
   }
   const saved=personalRecords().some(record=>record.card.id===card.id);
   app.innerHTML=`<a class="crumb" href="#catalog">← 模型目录</a>
-    <section class="panel"><h1>${escapeModel(card.name)}</h1>
+    <section class="panel"><div class="lesson-meta">${escapeModel(card.group)} · 助教准备稿（待人工审核）</div><h1>${escapeModel(card.name)}</h1>
     <p class="lesson-lead">${escapeModel(card.overview.lead)}</p>
     <ol class="overview-flow">${card.overview.steps.map(step=>`<li><strong>${escapeModel(step.title)}</strong><span>${escapeModel(step.description)}</span></li>`).join("")}</ol>
     ${modelFormulaCards(card)}
     ${id==="linear-algebra"?paragraphMarkup(card.chapters.application):""}
     ${modelSources(card)}
     <div class="actions">${saved?`<a class="button primary" href="${personalHref(card.id)}">打开个人学习卡</a>`:
-      '<button class="primary" id="assistant-card-save" type="button">激活到个人模型库</button>'}</div>
+      '<button class="primary" id="assistant-card-save" type="button">保存到个人模型库（可选）</button>'}</div>
     <p class="muted">个人学习卡保存在当前浏览器。</p><p id="assistant-card-status" role="status"></p></section>`;
   if(saved)return;
   app.querySelector("#assistant-card-save").onclick=()=>{
@@ -458,7 +458,7 @@ function route(){
     if(record){showModel(record.card,chapter,record);return;}
   }
   if(Object.hasOwn(standardModels,page)){showModel(standardModels[page],arg);return;}
-  showCatalog();
+  if(typeof showLearningMap==="function")showLearningMap();else showCatalog();
 }
 
 function lpConditions(data) {
