@@ -1,0 +1,18 @@
+.studio-nav {display:flex;gap:16px;align-items:center}
+.studio-nav [aria-current] {font-weight:700}
+.coaching-heading {margin:27px 0 18px}
+.coaching-heading h1 {font-size:clamp(27px,4vw,38px);margin:0 0 5px;line-height:1.25}
+.coaching-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:18px;align-items:start}
+.coaching-layout .panel h2 {margin-top:0}
+.coaching-layout fieldset {border:1px solid var(--line);border-radius:8px}
+.coaching-layout legend,.coaching-label {font-weight:700}
+.coaching-options {display:grid;gap:8px}
+.coaching-options p {margin:6px 0}
+.coaching-label {display:block;margin:12px 0 5px}
+.coaching-layout textarea {width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;resize:vertical}
+.coaching-draft {position:sticky;top:16px}
+@media(max-width:740px){
+  .coaching-layout {grid-template-columns:1fr}
+  .coaching-draft {position:static}
+  .studio-nav {gap:10px;font-size:.85rem}
+}
