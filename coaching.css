@@ -11,8 +11,29 @@
 .coaching-label {display:block;margin:12px 0 5px}
 .coaching-layout textarea {width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;resize:vertical}
 .coaching-draft {position:sticky;top:16px}
+.problem-bank {margin-bottom:18px}
+.problem-bank-head {display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.problem-bank-head h2 {margin-top:0;margin-bottom:0}
+.problem-bank-head .chips {margin:0}
+.problem-bank-head button.selected {background:var(--accent);color:white}
+.problem-list {display:grid;gap:10px}
+.problem-item {display:flex;gap:14px;justify-content:space-between;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:13px 15px;cursor:pointer;background:white}
+.problem-item:hover {border-color:var(--accent)}
+.problem-item.selected-problem {border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.problem-item h3 {margin:5px 0 2px;font-size:1.06rem}
+.problem-item p {margin:3px 0}
+.problem-item .tag {margin-right:5px}
+.problem-item-actions {display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;min-width:max-content}
+.problem-item-actions button {font-size:.9rem;padding:6px 9px}
+.problem-keywords {font-size:.87rem;color:#405b73}
+.new-problem {margin-top:15px;background:var(--surface)}
+.new-problem summary {cursor:pointer;font-weight:700}
+.new-problem input[type=text],.new-problem input:not([type]),.new-problem input[type=url] {width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit}
+.new-problem textarea {width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;resize:vertical}
 @media(max-width:740px){
   .coaching-layout {grid-template-columns:1fr}
   .coaching-draft {position:static}
   .studio-nav {gap:10px;font-size:.85rem}
+  .problem-item {flex-direction:column}
+  .problem-item-actions {justify-content:flex-start;min-width:0}
 }
