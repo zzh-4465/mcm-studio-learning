@@ -35,7 +35,7 @@ function showLearningMap() {
       <div class="map-hero-copy">
         <div class="map-eyebrow">MCM STUDIO · 模型打卡地图</div>
         <h1>把建模方法，<br>一站一站学会。</h1>
-        <p>沿四条路线选择模型，打开学习即自动打卡。路线是学习顺序，不是 78 项已建成的承诺。</p>
+        <p>沿四条路线选择模型，打开学习即自动打卡。不懂就框选问建模助教；建模题目也直接交给同一个助教对话。路线是学习顺序，不是 78 项已建成的承诺。</p>
         <div class="actions"><a class="button" href="#personal">个人模型库</a><a class="button" href="#import">添加个人模型</a></div>
       </div>
       <div class="map-progress-card" aria-label="我的打卡进度">

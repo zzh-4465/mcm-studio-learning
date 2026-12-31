@@ -9,7 +9,7 @@ const oldStateKey = "mcm.coaching." + lesson.id;
 let filter = "all";
 let customProblems = [];
 let favorites = new Set();
-let selectedId = lesson.id;
+let selectedId = coachingProblemBank.find(p => p.kind === "task-card")?.id || lesson.id;
 let state = {ready:false, method:"", draft:"", notes:""};
 try { Object.assign(state, JSON.parse(localStorage.getItem(oldStateKey) || "{}")); } catch {}
 try { const saved = JSON.parse(localStorage.getItem(customKey) || "[]"); if (Array.isArray(saved)) customProblems = saved; } catch {}
@@ -18,7 +18,7 @@ try {
   favorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : coachingProblemBank.map(p => p.id));
 } catch { favorites = new Set(coachingProblemBank.map(p => p.id)); }
 try { if (localStorage.getItem(selectedKey)) selectedId = localStorage.getItem(selectedKey); } catch {}
-if (!allProblems().some(p => p.id === selectedId)) selectedId = lesson.id;
+if (!allProblems().some(p => p.id === selectedId)) selectedId = coachingProblemBank.find(p => p.kind === "task-card")?.id || lesson.id;
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const $ = selector => target.querySelector(selector);
@@ -36,8 +36,8 @@ function save() {
 
 target.innerHTML = `
   <section class="coaching-heading">
-    <h1>智能建模代练</h1>
-    <p class="lesson-lead">先选一道已收藏的题，或贴入你的新题。助手先审题、等用户确认，再比较模型；最终由你决定。</p>
+    <h1>建模代练题库</h1>
+    <p class="lesson-lead">这里只用来选题和保存题面；问答与代练都在同一个“建模助教”对话里完成。先选收藏的题，或贴入新题，再交给助教按规则带看。</p>
   </section>
   <section class="panel problem-bank" aria-labelledby="problem-bank-title">
     <div class="problem-bank-head">
